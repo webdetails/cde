@@ -190,7 +190,7 @@
 
   <step>
     <name>User Defined Java Expression</name>
-    <type>Janino</type>
+    <type>Formula</type>
     <description/>
     <distribute>N</distribute>
     <custom_distribution/>
@@ -199,13 +199,14 @@
            <method>none</method>
            <schema_name/>
            </partitioning>
-       <formula><field_name>label</field_name>
-<formula_string>&#x22;Entry &#x22; &#x2b; id</formula_string>
-<value_type>String</value_type>
-<value_length>-1</value_length>
-<value_precision>-1</value_precision>
-<replace_field/>
-</formula>
+       <formula>
+        <field_name>label</field_name>
+        <formula_string>"Entry "&amp;[id]</formula_string>
+        <value_type>String</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+      </formula>
      <cluster_schema/>
  <remotesteps>   <input>   </input>   <output>   </output> </remotesteps>    <GUI>
       <xloc>384</xloc>
