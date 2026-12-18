@@ -10,7 +10,7 @@
  *
  * Change Date: 2030-06-15
  ******************************************************************************* -->
-<beans xmlns="http://www.springframework.org/schema/beans" xmlns:context="http://www.springframework.org/schema/context"
+<beans xmlns:swm="http://www.hitachivantara.com/schema/security/web/model/spring" xmlns="http://www.springframework.org/schema/beans" xmlns:context="http://www.springframework.org/schema/context"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ws="http://jax-ws.dev.java.net/spring/core"
        xmlns:wss="http://jax-ws.dev.java.net/spring/servlet"
        xmlns:pen="http://www.pentaho.com/schema/pentaho-system"
@@ -18,7 +18,7 @@
                            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd
                            http://jax-ws.dev.java.net/spring/core http://jax-ws.dev.java.net/spring/core.xsd
                            http://jax-ws.dev.java.net/spring/servlet http://jax-ws.dev.java.net/spring/servlet.xsd
-                           http://www.pentaho.com/schema/pentaho-system http://www.pentaho.com/schema/pentaho-system.xsd">
+                           http://www.pentaho.com/schema/pentaho-system http://www.pentaho.com/schema/pentaho-system.xsd http://www.hitachivantara.com/schema/security/web/model/spring http://www.hitachivantara.com/schema/security/web/model/spring/hv-swm-spring.xsd">
 
   <context:annotation-config/>
   <!-- JAX-RS beans -->
@@ -83,4 +83,31 @@
     <property name="cache" ref="cache"/>
   </bean>
 
+  <!-- Registers the published beans (the CSP request set) with PentahoSystem -->
+  <bean class="org.pentaho.platform.engine.core.system.objfac.spring.ApplicationContextPentahoSystemRegisterer" scope="singleton" />
+
+  <!-- CSP: fonts used by the CDE pages. -->
+  <bean class="com.hitachivantara.security.web.impl.model.csp.CspRequestSetConfigurationPojo">
+    <pen:publish as-type="INTERFACES" />
+
+    <property name="name" value="pentaho-cdf-dd" />
+    <property name="parentName" value="root" />
+
+    <property name="requestMatcher">
+      <swm:or-request-matcher>
+        <swm:regex-request-matcher pattern="^/plugin/pentaho-cdf-dd/.*" />
+        <swm:regex-request-matcher pattern="^/api/repos/.*\.wcdf/.*" />
+      </swm:or-request-matcher>
+    </property>
+
+    <property name="directives">
+      <map>
+        <entry key="font-src">
+          <set>
+            <value>themes.googleusercontent.com</value>
+          </set>
+        </entry>
+      </map>
+    </property>
+  </bean>
 </beans>
