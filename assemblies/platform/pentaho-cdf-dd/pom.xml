@@ -105,6 +105,11 @@
       <artifactId>ezmorph</artifactId>
       <scope>runtime</scope>
     </dependency>
+    <dependency>
+      <groupId>com.hitachivantara.security.web</groupId>
+      <artifactId>security-web-server-model-impl</artifactId>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
   <build>
     <filters>
